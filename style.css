@@ -665,3 +665,49 @@ h1 {
     box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
     transform: translateY(-1px);
 }
+
+/* ==========================================
+   LEOSKYLER NEXUS - USABILITY IMPROVEMENTS
+========================================== */
+
+/* Allow visitors to select and copy text in the editor */
+.terminal-input,
+.editor-textarea {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* Keep editor line numbers aligned */
+.line-numbers {
+    white-space: pre;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+/* Improve code editor scrolling */
+.code-editor-wrapper {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.editor-textarea {
+    min-width: 0;
+    overflow: auto;
+}
+
+/* Improve terminal text wrapping on small screens */
+.terminal-output {
+    overflow-wrap: anywhere;
+}
+
+/* Respect visitors who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
